@@ -7,13 +7,13 @@
 <meta name="description" content="Dawood Jaber is a data engineer in Amman, Jordan, building batch pipelines with Databricks, Spark, Airflow and SQL Server.">
 <meta property="og:title" content="Dawood Jaber, Data Engineer">
 <meta property="og:description" content="Batch pipelines with Databricks, Spark, Airflow and SQL Server.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath fill='%23b8713f' d='M0 0h1v3H0z'/%3E%3Cpath fill='%23c6cbd0' d='M1 0h1v3H1z'/%3E%3Cpath fill='%23f2c230' d='M2 0h1v3H2z'/%3E%3C/svg%3E">
-<link rel="preload" href="assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' fill='%231b5cff'%3E%3Cpath d='M0 4h2v3H0zM2.5 2h2v5h-2zM5 0h2v7H5z'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
-<header class="band top">
+<header class="wrap top">
   <a class="name" href="#top">Dawood Jaber</a>
   <nav aria-label="Main">
     <a href="#work">Projects</a>
@@ -23,30 +23,49 @@
 </header>
 
 <main id="top">
-<section class="band intro">
-  <h1>I build pipelines that turn raw files into tables people can use.</h1>
+<section class="wrap intro">
   <div>
-    <p>I'm a data engineer in Amman, Jordan. I work with Databricks, Spark, Airflow and SQL Server. I started in full-stack development, so I also know the apps that data comes from.</p>
+    <h1>I turn raw files into tables people can use.</h1>
+    <p>I'm a data engineer in Amman, Jordan. I build pipelines with Databricks, Spark, Airflow and SQL Server. I started in full-stack development, so I also know the apps that data comes from.</p>
     <p class="links"><a class="button" href="mailto:dawoodadel888@gmail.com">Email me</a> <a href="https://github.com/dawood1111">GitHub</a> <a href="https://www.linkedin.com/in/dawood-jaber">LinkedIn</a></p>
+  </div>
+  <div class="panel sky chart">
+    <h2>Companies by country</h2>
+    <p>From my organization pipeline, with example data. Each square is one company.</p>
+    <div id="bars" role="img"></div>
   </div>
 </section>
 
-<section class="lineage" aria-labelledby="lineage-title">
-  <div class="band caption">
-    <h2 id="lineage-title">One of my pipelines, table by table</h2>
-    <p>2M+ organization records, from AWS S3 to Power BI. Select a table and watch the rows move. Each square is one made-up company.</p>
+<section class="wrap" id="work">
+  <h2>Projects</h2>
+
+  <article class="panel pipeline">
+  <div class="split">
+    <div>
+      <h3>Organization data pipeline</h3>
+      <p class="tech">Databricks, PySpark, Auto Loader, Delta Lake, AWS S3, Power BI</p>
+      <p><a href="https://github.com/dawood1111/AWS_Company">Code on GitHub</a></p>
+    </div>
+    <div>
+      <p class="lead">2M+ organization records, from daily CSV files in AWS S3 to a dashboard that refreshes by itself.</p>
+      <ul>
+        <li>Auto Loader picks up only the new files each day.</li>
+        <li>A Databricks Job runs daily and whenever the source table changes, and sends an email if something fails.</li>
+      </ul>
+    </div>
   </div>
+  <p class="hint">Select a table and watch the rows move. Each square is one made-up company.</p>
   <div class="layers">
     <div class="layer bronze">
-      <h3>Bronze</h3><p>Raw daily CSV files</p>
+      <h4>Bronze</h4><p>Raw daily files</p>
       <div class="tables"><button type="button" data-t="bronze">organization_table</button></div>
     </div>
     <div class="layer silver">
-      <h3>Silver</h3><p>Deduplicated and enriched</p>
+      <h4>Silver</h4><p>Cleaned and labelled</p>
       <div class="tables"><button type="button" data-t="silver">organization_silver</button></div>
     </div>
     <div class="layer gold">
-      <h3>Gold</h3><p>Answers for the dashboard</p>
+      <h4>Gold</h4><p>Answers for the dashboard</p>
       <div class="tables">
         <button type="button" data-t="top">top_industries_per_country</button>
         <button type="button" data-t="avg">country_avg_vs_global</button>
@@ -58,83 +77,53 @@
   <div class="stage">
     <canvas id="stage" role="img" aria-label="Every square is one made-up company"></canvas>
     <p id="tip" hidden></p>
-  </div>
-  <div class="band detail">
     <button type="button" id="next"></button>
+  </div>
+  <div class="detail">
     <div>
       <p id="what" aria-live="polite"></p>
       <pre tabindex="0" aria-label="PySpark code"><code id="code"></code></pre>
     </div>
     <div class="rows">
-      <h3 id="rows-title">Example rows</h3>
+      <h4 id="rows-title">Example rows</h4>
       <div class="scroll" tabindex="0" role="region" aria-labelledby="rows-title"><table id="rows"></table></div>
       <p id="note"></p>
     </div>
   </div>
-</section>
+  </article>
 
-<section class="band" id="work">
-  <h2>Projects</h2>
-
-  <article class="project">
-    <div>
+  <div class="pair">
+    <article class="panel mint">
       <h3>Life Data</h3>
       <p class="tech">Airflow, PySpark, PostgreSQL, pgvector, Docker Compose, Ollama</p>
-      <p><a href="https://github.com/dawood1111/Life-Data">Code on GitHub</a></p>
-    </div>
-    <div>
       <p class="lead">My bank statements, iPhone data and study books in one database that I can question.</p>
+      <div class="chat">
+        <div class="ask" role="group" aria-label="Example questions">
+          <button type="button" data-q="steps">How many steps did I walk this week?</button>
+          <button type="button" data-q="spent" lang="ar" dir="rtl">كم صرفت هذا الشهر؟</button>
+          <button type="button" data-q="book">What does DENSE_RANK do?</button>
+        </div>
+        <div class="reply" aria-live="polite">
+          <p id="how"></p>
+          <pre tabindex="0" aria-label="SQL"><code id="sql"></code></pre>
+          <p id="answer"></p>
+          <p class="small">Example answer, not my real data.</p>
+        </div>
+      </div>
       <ul>
-        <li>A PySpark job turns an iPhone Health export of 236K+ records into daily metrics. Running it again never creates duplicates.</li>
-        <li>Airflow checks every evening for new bank statements, loads them and archives the files. Each transaction has a key made from its own values, so loading a full export again adds only what's new.</li>
-        <li>For questions, a local model writes the SQL and PostgreSQL calculates the answer with a read-only user, so numbers aren't guessed and financial data stays private. I can ask in Arabic or English.</li>
-        <li>It also helps me learn. It splits a SQL Server book (PDF) into sections, finds the ones closest to my question, and answers with the page number.</li>
+        <li>PySpark turns an iPhone Health export of 236K+ records into daily metrics. Running it again never creates duplicates.</li>
+        <li>Airflow checks every evening for new bank statements and adds only the transactions that are new.</li>
+        <li>The model runs on my computer and writes the SQL. PostgreSQL calculates the answer, so numbers aren't guessed.</li>
+        <li>PDF books help me learn: it finds the closest sections and answers with the page number.</li>
         <li>Next, I'm adding more books and more kinds of personal data.</li>
       </ul>
-      <ol class="flow" aria-label="How the data moves">
-        <li><b>Files</b>Bank statements, iPhone Health export, PDF books</li>
-        <li><b>Airflow and Python</b>Clean and load the files</li>
-        <li><b>PostgreSQL</b>Tables for numbers, vectors for text</li>
-        <li class="g"><b>Questions</b>A local model answers from the data</li>
-      </ol>
-    </div>
-  </article>
+      <p class="code-link"><a href="https://github.com/dawood1111/Life-Data">Code on GitHub</a></p>
+    </article>
 
-  <article class="project">
-    <div>
-      <h3>Organization data pipeline</h3>
-      <p class="tech">Databricks, PySpark, Auto Loader, Delta Lake, AWS S3, Power BI</p>
-      <p><a href="https://github.com/dawood1111/AWS_Company">Code on GitHub</a></p>
-    </div>
-    <div>
-      <p class="lead">The pipeline shown above. It picks up new files, rebuilds the tables and refreshes the dashboard by itself.</p>
-      <ul>
-        <li>New daily CSV files load incrementally from S3 with Auto Loader.</li>
-        <li>A Databricks Job runs every day and whenever the source table changes, and sends an email if something fails.</li>
-        <li>Four Gold tables compare countries and industries by headcount and company size.</li>
-      </ul>
-      <ol class="flow" aria-label="What happens in one run">
-        <li><b>New file</b>A daily CSV lands in S3</li>
-        <li class="b"><b>Bronze</b>Adds only the new rows</li>
-        <li class="s"><b>Silver</b>Cleans and labels them</li>
-        <li class="g"><b>Gold</b>Rebuilds four tables</li>
-        <li><b>Dashboard</b>Refreshes, then an email goes out</li>
-      </ol>
-    </div>
-  </article>
-
-  <article class="project">
-    <div>
+    <article class="panel lemon">
       <h3>Customers ETL</h3>
       <p class="tech">Databricks, PySpark, Unity Catalog, Power BI</p>
-      <p><a href="https://github.com/dawood1111/Customers_Bronez_Silver_Gold">Code on GitHub</a></p>
-    </div>
-    <div>
-      <p class="lead">A daily job that cleans 2,000,000 customer rows and counts subscriptions by country and year.</p>
-      <ul>
-        <li>Silver joins names, drops rows with no subscription date and gives every column a consistent name.</li>
-        <li>Gold feeds Power BI with subscriptions per country, per year, and both together.</li>
-      </ul>
+      <p class="lead">A daily job that cleans 2,000,000 customer rows and counts subscriptions.</p>
       <div class="change">
         <table>
           <caption>One example customer in Bronze</caption>
@@ -144,7 +133,7 @@
           <tr><th scope="row">Country</th><td>United Kingdom</td></tr>
           <tr><th scope="row">Subscription Date</th><td>2021-03-14</td></tr>
         </table>
-        <table class="after">
+        <table>
           <caption>The same customer in Silver</caption>
           <tr><th scope="row">username</th><td>Sample Customer</td></tr>
           <tr><th scope="row">country</th><td>United Kingdom</td></tr>
@@ -152,18 +141,23 @@
           <tr><th scope="row">discount</th><td>30%</td></tr>
         </table>
       </div>
-    </div>
-  </article>
+      <ul>
+        <li>Silver joins names, drops rows with no subscription date and gives every column a consistent name.</li>
+        <li>Gold feeds Power BI with subscriptions per country, per year, and both together.</li>
+      </ul>
+      <p class="code-link"><a href="https://github.com/dawood1111/Customers_Bronez_Silver_Gold">Code on GitHub</a></p>
+    </article>
+  </div>
 </section>
 
-<section class="experience" id="experience">
-  <div class="band">
+<section class="wrap" id="experience">
+  <div>
     <h2>Experience</h2>
-    <div class="project">
+    <div class="split job">
       <div>
         <h3>Data Engineer</h3>
         <p>All Point Smart Solutions</p>
-        <p>June 2025 to present</p>
+        <p class="tech">June 2025 to present</p>
       </div>
       <div>
         <p class="lead">I bring a client's separate systems together in SQL Server, so reporting and Big Data teams work from one source.</p>
@@ -185,9 +179,9 @@
   </div>
 </section>
 
-<section class="band" id="fullstack">
+<section class="wrap" id="fullstack">
   <h2>Earlier full-stack work</h2>
-  <div class="bridge even">
+  <div class="app">
     <div>
       <h3>Link Bridge</h3>
       <p class="tech">React, Redux, ASP.NET Core, SQL Server, Docker</p>
@@ -197,7 +191,7 @@
     <figure><img src="assets/link-bridge-home.webp" width="1280" height="800" loading="lazy" alt="Link Bridge home page with a building site photo and an example quotation"><figcaption>Home page</figcaption></figure>
     <figure><img src="assets/link-bridge-quotation.webp" width="1280" height="620" loading="lazy" alt="Link Bridge page where a client compares two quotations by total, delivery and payment"><figcaption>Comparing quotations, with sample data</figcaption></figure>
   </div>
-  <div class="bridge even">
+  <div class="app">
     <div>
       <h3>MarketPlace</h3>
       <p class="tech">ASP.NET Core, Entity Framework Core, SQL Server, JavaScript</p>
@@ -210,8 +204,8 @@
 </section>
 </main>
 
-<footer class="contact" id="contact">
-  <div class="band">
+<footer class="wrap" id="contact">
+  <div class="panel blue">
     <h2>Have data that needs a pipeline?</h2>
     <p><a class="mail" href="mailto:dawoodadel888@gmail.com">dawoodadel888@gmail.com</a></p>
     <p class="profiles"><a href="https://www.linkedin.com/in/dawood-jaber">linkedin.com/in/dawood-jaber</a> <a href="https://github.com/dawood1111">github.com/dawood1111</a></p>

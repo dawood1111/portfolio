@@ -6,11 +6,13 @@ const stage = (() => {
   const tip = document.getElementById("tip");
   const ctx = canvas.getContext("2d");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
-  const ink = "#1d1b19";
+  const ink = "#10233f";
+  const blue = "#1b5cff";
+  const red = "#e8472b";
   const colors = {
-    bronze: [184, 113, 63],
-    silver: [198, 203, 208],
-    gold: [242, 194, 48],
+    bronze: [248, 223, 204],
+    silver: [228, 233, 240],
+    gold: [255, 233, 148],
   };
 
   /* ---------- The companies ---------- */
@@ -62,7 +64,7 @@ const stage = (() => {
 
   let W = 0;
   let H = 0;
-  const pad = () => Math.max(20, (W - 1180) / 2, W * 0.05);
+  const pad = () => (W < 700 ? 16 : 30);
   const gone = (d) => ({ x: d.now?.x ?? d.u * W, y: H + 40, s: 8, a: 0, turn: d.turn });
 
   // Places squares in rows inside a box. Returns the size of one square.
@@ -80,9 +82,9 @@ const stage = (() => {
     bronze(put) {
       const p = pad();
       dots.forEach((d) =>
-        put(d, { x: p + d.u * (W - 2 * p), y: 74 + d.v * (H - 110), s: 11, a: 1, turn: d.turn, white: d.repeat })
+        put(d, { x: p + d.u * (W - 2 * p), y: 74 + d.v * (H - 110), s: 11, a: 1, turn: d.turn, mark: d.repeat })
       );
-      return [{ text: "324 raw rows. The 24 white ones arrived twice.", x: p, y: 40, big: true }];
+      return [{ text: "324 raw rows. The 24 red ones arrived twice.", x: p, y: 40, big: true }];
     },
 
     silver(put) {
@@ -239,7 +241,7 @@ const stage = (() => {
       d.now = now;
       if (now.a < 0.02) return;
       ctx.globalAlpha = now.a;
-      ctx.fillStyle = d.to.white || (d.repeat && current !== "bronze") ? "#fff" : ink;
+      ctx.fillStyle = d.to.mark || (d.repeat && current !== "bronze") ? red : blue;
       ctx.save();
       ctx.translate(now.x, now.y);
       ctx.rotate(now.turn);
@@ -251,7 +253,7 @@ const stage = (() => {
     ctx.fillStyle = ink;
     text.forEach((item) => {
       const size = item.big ? (W < 700 ? 18 : 23) : W < 700 ? 14 : 15.5;
-      ctx.font = `${item.big || item.bold ? 700 : 500} ${size}px "Schibsted Grotesk", sans-serif`;
+      ctx.font = `${item.big || item.bold ? 600 : 500} ${size}px Onest, sans-serif`;
       ctx.textAlign = item.align ?? "left";
       ctx.fillText(item.text, item.x, item.y);
     });
@@ -315,5 +317,8 @@ const stage = (() => {
   new ResizeObserver(resize).observe(canvas);
   document.fonts.ready.then(() => W && !frame && place(false));
 
-  return { show };
+  // The small chart at the top of the page uses the same companies.
+  const counts = countries.map((country) => ({ country, count: of("country", country).length }));
+
+  return { show, counts };
 })();

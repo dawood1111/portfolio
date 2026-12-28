@@ -193,3 +193,64 @@ const seen = new IntersectionObserver(
   { threshold: 0.5 }
 );
 seen.observe(document.getElementById("stage"));
+
+/* ---------- The chart at the top ---------- */
+
+const bars = document.getElementById("bars");
+stage.counts.forEach(({ country, count }) => {
+  const bar = document.createElement("div");
+  // Empty cells come first, so the full rows sit at the bottom.
+  const spare = (5 - (count % 5)) % 5;
+  for (let i = 0; i < count + spare; i++) {
+    const square = document.createElement("i");
+    if (i < spare) square.style.visibility = "hidden";
+    bar.append(square);
+  }
+  const label = document.createElement("span");
+  label.textContent = `${country}\n${count}`;
+  bar.append(label);
+  bars.append(bar);
+});
+bars.setAttribute("aria-label", stage.counts.map((c) => `${c.country} ${c.count}`).join(", "));
+
+/* ---------- Example questions for Life Data ---------- */
+
+const questions = {
+  steps: {
+    how: "The model writes this SQL:",
+    sql: `SELECT sum(total) FROM health_daily
+WHERE metric = 'steps'
+  AND day >= CURRENT_DATE - 7`,
+    answer: "You walked 48,210 steps.",
+  },
+  spent: {
+    how: "The model writes this SQL:",
+    sql: `SELECT sum(debit) FROM bank_transactions
+WHERE date >= date_trunc('month', CURRENT_DATE)`,
+    answer: "صرفت 312.500 دينار هذا الشهر.",
+    arabic: true,
+  },
+  book: {
+    how: "It finds the three closest sections in the book:",
+    sql: `SELECT heading, pdf_page, text FROM book_chunks
+ORDER BY embedding <=> question
+LIMIT 3`,
+    answer: "It ranks rows and leaves no gaps after a tie. The answer ends with the section and page.",
+  },
+};
+
+const askButtons = document.querySelectorAll("[data-q]");
+
+function ask(name) {
+  const { how, sql, answer, arabic } = questions[name];
+  const box = document.getElementById("answer");
+  document.getElementById("how").textContent = how;
+  document.getElementById("sql").textContent = sql;
+  box.textContent = answer;
+  box.lang = arabic ? "ar" : "en";
+  box.dir = arabic ? "rtl" : "ltr";
+  askButtons.forEach((b) => b.setAttribute("aria-pressed", b.dataset.q === name));
+}
+
+askButtons.forEach((b) => b.addEventListener("click", () => ask(b.dataset.q)));
+ask("steps");

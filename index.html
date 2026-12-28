@@ -79,22 +79,23 @@
   <article class="project">
     <div>
       <h3>Life Data</h3>
-      <p class="status">In progress</p>
       <p class="tech">Airflow, PySpark, PostgreSQL, pgvector, Docker Compose, Ollama</p>
       <p><a href="https://github.com/dawood1111/Life-Data">Code on GitHub</a></p>
     </div>
     <div>
-      <p class="lead">My own bank statements and iPhone data in one database that I can question in Arabic or English.</p>
+      <p class="lead">My bank statements, iPhone data and study books in one database that I can question.</p>
       <ul>
         <li>A PySpark job turns an iPhone Health export of 236K+ records into daily metrics. Running it again never creates duplicates.</li>
         <li>Airflow checks every evening for new bank statements, loads them and archives the files. Each transaction has a key made from its own values, so loading a full export again adds only what's new.</li>
-        <li>For questions, a local model writes the SQL and PostgreSQL calculates the answer with a read-only user, so numbers aren't guessed and financial data stays private. I'm still testing and extending this part.</li>
+        <li>For questions, a local model writes the SQL and PostgreSQL calculates the answer with a read-only user, so numbers aren't guessed and financial data stays private. I can ask in Arabic or English.</li>
+        <li>It also helps me learn. It splits a SQL Server book (PDF) into sections, finds the ones closest to my question, and answers with the page number.</li>
+        <li>Next, I'm adding more books and more kinds of personal data.</li>
       </ul>
       <ol class="flow" aria-label="How the data moves">
-        <li><b>Files</b>Bank statements and iPhone Health export</li>
-        <li><b>Airflow and PySpark</b>Load new files every evening</li>
-        <li><b>PostgreSQL</b>One database for everything</li>
-        <li class="next"><b>Questions</b>Asked in Arabic or English, in testing</li>
+        <li><b>Files</b>Bank statements, iPhone Health export, PDF books</li>
+        <li><b>Airflow and Python</b>Clean and load the files</li>
+        <li><b>PostgreSQL</b>Tables for numbers, vectors for text</li>
+        <li class="g"><b>Questions</b>A local model answers from the data</li>
       </ol>
     </div>
   </article>

@@ -75,6 +75,7 @@ dt{font-weight:700}
 dd{margin:2px 0 0}
 
 .bridge{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:32px;margin-top:36px;align-items:start}
+.even{grid-template-columns:repeat(3,minmax(0,4fr));margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
 .bridge p{margin-top:12px}
 figure img{border:1px solid var(--line)}
 figcaption{margin-top:8px;font-size:15px;color:var(--soft)}

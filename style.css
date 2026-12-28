@@ -82,6 +82,7 @@ figcaption{margin-top:8px;font-size:15px;color:var(--soft)}
 .contact{background:var(--gold);color:var(--dark)}
 .contact p{margin-top:16px}
 .contact a{display:inline-block;padding-block:8px}
+.profiles{display:flex;flex-wrap:wrap;gap:0 28px}
 .mail{font-size:clamp(20px,3.4vw,36px);font-weight:600;overflow-wrap:anywhere}
 
 @media(max-width:860px){

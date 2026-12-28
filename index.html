@@ -55,9 +55,16 @@
       </div>
     </div>
   </div>
-  <div class="band detail" aria-live="polite">
-    <p id="what">Labels each company by size, works out its age, extracts the website domain, splits the industry field, and removes duplicate rows.</p>
-    <pre tabindex="0" aria-label="PySpark code"><code id="code"></code></pre>
+  <div class="band detail">
+    <div>
+      <p id="what" aria-live="polite"></p>
+      <pre tabindex="0" aria-label="PySpark code"><code id="code"></code></pre>
+    </div>
+    <div class="rows">
+      <h3 id="rows-title">Example rows</h3>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="rows-title"><table id="rows"></table></div>
+      <p id="note"></p>
+    </div>
   </div>
 </section>
 
@@ -69,14 +76,21 @@
       <h3>Life Data</h3>
       <p class="status">In progress</p>
       <p class="tech">Airflow, PySpark, PostgreSQL, pgvector, Docker Compose, Ollama</p>
+      <p><a href="https://github.com/dawood1111/Life-Data">Code on GitHub</a></p>
     </div>
     <div>
       <p class="lead">My own bank statements and iPhone data in one database that I can question in Arabic or English.</p>
       <ul>
         <li>A PySpark job turns an iPhone Health export of 236K+ records into daily metrics. Running it again never creates duplicates.</li>
-        <li>An Airflow DAG checks weekly for new bank statements, loads them and archives the files. Each row gets a SHA-256 key, so a full export adds only what's new.</li>
-        <li>Now building the question layer: text-to-SQL for numbers and vector search for text. The model runs locally, so financial data stays private.</li>
+        <li>Airflow checks every evening for new bank statements, loads them and archives the files. Each transaction has a key made from its own values, so loading a full export again adds only what's new.</li>
+        <li>For questions, a local model writes the SQL and PostgreSQL calculates the answer with a read-only user, so numbers aren't guessed and financial data stays private. I'm still testing and extending this part.</li>
       </ul>
+      <ol class="flow" aria-label="How the data moves">
+        <li><b>Files</b>Bank statements and iPhone Health export</li>
+        <li><b>Airflow and PySpark</b>Load new files every evening</li>
+        <li><b>PostgreSQL</b>One database for everything</li>
+        <li class="next"><b>Questions</b>Asked in Arabic or English, in testing</li>
+      </ol>
     </div>
   </article>
 
@@ -93,6 +107,13 @@
         <li>A Databricks Job runs every day and whenever the source table changes, and sends an email if something fails.</li>
         <li>Four Gold tables compare countries and industries by headcount and company size.</li>
       </ul>
+      <ol class="flow" aria-label="What happens in one run">
+        <li><b>New file</b>A daily CSV lands in S3</li>
+        <li class="b"><b>Bronze</b>Adds only the new rows</li>
+        <li class="s"><b>Silver</b>Cleans and labels them</li>
+        <li class="g"><b>Gold</b>Rebuilds four tables</li>
+        <li><b>Dashboard</b>Refreshes, then an email goes out</li>
+      </ol>
     </div>
   </article>
 
@@ -108,6 +129,23 @@
         <li>Silver joins names, drops rows with no subscription date and gives every column a consistent name.</li>
         <li>Gold feeds Power BI with subscriptions per country, per year, and both together.</li>
       </ul>
+      <div class="change">
+        <table>
+          <caption>One example customer in Bronze</caption>
+          <tr><th scope="row">First Name</th><td>Sample</td></tr>
+          <tr><th scope="row">Last Name</th><td>Customer</td></tr>
+          <tr><th scope="row">Phone 2</th><td>0555 0102</td></tr>
+          <tr><th scope="row">Country</th><td>United Kingdom</td></tr>
+          <tr><th scope="row">Subscription Date</th><td>2021-03-14</td></tr>
+        </table>
+        <table class="after">
+          <caption>The same customer in Silver</caption>
+          <tr><th scope="row">username</th><td>Sample Customer</td></tr>
+          <tr><th scope="row">country</th><td>United Kingdom</td></tr>
+          <tr><th scope="row">subscription_date</th><td>2021-03-14</td></tr>
+          <tr><th scope="row">discount</th><td>30%</td></tr>
+        </table>
+      </div>
     </div>
   </article>
 </section>

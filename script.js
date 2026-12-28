@@ -47,11 +47,116 @@ avg_per_country.crossJoin(avg_globally)`,
   },
 };
 
+// Made-up companies. The functions below follow the same rules as the PySpark code,
+// so the rows change here the way they change in the real pipeline.
+const bronzeRows = [
+  [1, "Company A", "Jordan", "Banking / Mortgage", 1998, 4200, "https://www.co-a.example/home"],
+  [2, "Company B", "Jordan", "Textiles / Retail", 2011, 640, "http://co-b.example"],
+  [2, "Company B", "Jordan", "Textiles / Retail", 2011, 640, "http://co-b.example"],
+  [3, "Company C", "Spain", "Banking / Mortgage", 1985, 2100, "https://co-c.example/es"],
+  [4, "Company D", "Spain", "Food / Beverages", 2004, 7900, "https://www.co-d.example"],
+  [5, "Company E", "Chile", "Textiles / Retail", 2016, 1500, "http://www.co-e.example/shop"],
+];
+
+const silverRows = [...new Map(bronzeRows.map((row) => [row[0], row])).values()].map(
+  ([, name, country, industry, founded, employees, website]) => ({
+    name,
+    country,
+    employees,
+    industry: industry.split("/")[0].trim(),
+    size: employees <= 1000 ? "Small" : employees <= 3000 ? "Medium" : "Enterprise",
+    age: new Date().getFullYear() - founded,
+    website: website.match(/^https?:\/\/(?:www\.)?([^/]+)/)[1],
+  })
+);
+
+const sum = (rows) => rows.reduce((total, row) => total + row.employees, 0);
+const unique = (key) => [...new Set(silverRows.map((row) => row[key]))];
+const inCountry = (country) => silverRows.filter((row) => row.country === country);
+
+const examples = {
+  bronze: {
+    head: ["Index", "Name", "Country", "Industry", "Founded", "Number of employees", "Website"],
+    rows: bronzeRows,
+    mark: 2,
+    note: "The marked row arrived twice. Silver keeps one.",
+  },
+  silver: {
+    head: ["Name", "Country", "Main_industry", "Company Size", "Company Age", "Website"],
+    rows: silverRows.map((r) => [r.name, r.country, r.industry, r.size, r.age, r.website]),
+    note: "Six rows became five, with the size, age, industry and domain worked out.",
+  },
+  top: {
+    head: ["Country", "Main_industry", "Total Number of Employees", "Industry Rank"],
+    rows: unique("country").flatMap((country) =>
+      inCountry(country)
+        .sort((a, b) => b.employees - a.employees)
+        .slice(0, 3)
+        .map((r, i) => [country, r.industry, r.employees, i + 1])
+    ),
+    note: "Ranked inside each country, so every country starts again at 1.",
+  },
+  avg: {
+    head: ["Country", "Average employees", "Global average", "Position"],
+    rows: unique("country").map((country) => {
+      const average = sum(inCountry(country)) / inCountry(country).length;
+      const all = sum(silverRows) / silverRows.length;
+      return [country, average, all, average > all ? "Above Average" : "Below Average"];
+    }),
+    note: "Each country is compared with the average of all companies.",
+  },
+  pct: {
+    head: ["Country", "Total Number of Employees", "Percentage"],
+    rows: unique("country").map((country) => [
+      country,
+      sum(inCountry(country)),
+      `${((sum(inCountry(country)) / sum(silverRows)) * 100).toFixed(2)}%`,
+    ]),
+    note: "The percentages add up to 100.",
+  },
+  size: {
+    head: ["Main_industry", "Enterprise", "Medium", "Small"],
+    rows: unique("industry").map((industry) => [
+      industry,
+      ...["Enterprise", "Medium", "Small"].map(
+        (size) => silverRows.filter((r) => r.industry === industry && r.size === size).length || ""
+      ),
+    ]),
+    note: "One column for each company size. An empty cell means there are none.",
+  },
+};
+
+function fillTable({ head, rows, mark }) {
+  const line = (cells, tag) => {
+    const tr = document.createElement("tr");
+    cells.forEach((value, column) => {
+      const cell = document.createElement(tag);
+      const isAmount = typeof value === "number" && value >= 0;
+      cell.textContent = isAmount && head[column] !== "Founded" ? value.toLocaleString("en-US") : value;
+      if (isAmount) cell.className = "number";
+      if (tag === "th") cell.scope = "col";
+      tr.append(cell);
+    });
+    return tr;
+  };
+  const thead = document.createElement("thead");
+  const tbody = document.createElement("tbody");
+  thead.append(line(head, "th"));
+  rows.forEach((row, i) => {
+    const tr = line(row, "td");
+    if (i === mark) tr.className = "mark";
+    tbody.append(tr);
+  });
+  document.getElementById("rows").replaceChildren(thead, tbody);
+}
+
 const buttons = document.querySelectorAll("[data-t]");
 
 function show(name) {
   document.getElementById("what").textContent = tables[name].what;
   document.getElementById("code").textContent = tables[name].code;
+  document.getElementById("note").textContent = examples[name].note;
+  fillTable(examples[name]);
   buttons.forEach((b) => b.setAttribute("aria-pressed", b.dataset.t === name));
 }
 

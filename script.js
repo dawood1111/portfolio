@@ -157,8 +157,39 @@ function show(name) {
   document.getElementById("code").textContent = tables[name].code;
   document.getElementById("note").textContent = examples[name].note;
   fillTable(examples[name]);
+  stage.show(name);
+
+  const names = Object.keys(tables);
+  const next = names[(names.indexOf(name) + 1) % names.length];
+  const label = document.querySelector(`[data-t="${next}"]`).textContent;
+  document.getElementById("next").dataset.next = next;
+  document.getElementById("next").textContent = next === "bronze" ? "Start again from Bronze" : `Next table: ${label}`;
   buttons.forEach((b) => b.setAttribute("aria-pressed", b.dataset.t === name));
 }
 
-buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.t)));
-show("silver");
+let touched = false;
+
+function choose(name) {
+  touched = true;
+  show(name);
+  // On a phone the picture can be off screen when a table is tapped.
+  const box = document.getElementById("stage").getBoundingClientRect();
+  if (box.top > innerHeight * 0.6 || box.bottom < innerHeight * 0.4) {
+    document.getElementById("stage").scrollIntoView({ block: "center" });
+  }
+}
+
+buttons.forEach((b) => b.addEventListener("click", () => choose(b.dataset.t)));
+document.getElementById("next").addEventListener("click", (event) => choose(event.currentTarget.dataset.next));
+show("bronze");
+
+// The first time the picture is on screen, it cleans the raw rows by itself, once.
+const seen = new IntersectionObserver(
+  ([entry]) => {
+    if (!entry.isIntersecting) return;
+    seen.disconnect();
+    setTimeout(() => touched || show("silver"), 1400);
+  },
+  { threshold: 0.5 }
+);
+seen.observe(document.getElementById("stage"));

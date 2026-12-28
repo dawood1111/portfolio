@@ -34,7 +34,7 @@
 <section class="lineage" aria-labelledby="lineage-title">
   <div class="band caption">
     <h2 id="lineage-title">One of my pipelines, table by table</h2>
-    <p>2M+ organization records, from AWS S3 to Power BI. Select a table to see how it's built.</p>
+    <p>2M+ organization records, from AWS S3 to Power BI. Select a table and watch the rows move. Each square is one made-up company.</p>
   </div>
   <div class="layers">
     <div class="layer bronze">
@@ -55,7 +55,12 @@
       </div>
     </div>
   </div>
+  <div class="stage">
+    <canvas id="stage" role="img" aria-label="Every square is one made-up company"></canvas>
+    <p id="tip" hidden></p>
+  </div>
   <div class="band detail">
+    <button type="button" id="next"></button>
     <div>
       <p id="what" aria-live="polite"></p>
       <pre tabindex="0" aria-label="PySpark code"><code id="code"></code></pre>
@@ -211,6 +216,7 @@
     <p class="profiles"><a href="https://www.linkedin.com/in/dawood-jaber">linkedin.com/in/dawood-jaber</a> <a href="https://github.com/dawood1111">github.com/dawood1111</a></p>
   </div>
 </footer>
+<script src="stage.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

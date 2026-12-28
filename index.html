@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dawood Jaber, Data Engineer</title>
+<meta name="description" content="Dawood Jaber is a data engineer in Amman, Jordan, building batch pipelines with Databricks, Spark, Airflow and SQL Server.">
+<meta property="og:title" content="Dawood Jaber, Data Engineer">
+<meta property="og:description" content="Batch pipelines with Databricks, Spark, Airflow and SQL Server.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath fill='%23b8713f' d='M0 0h1v3H0z'/%3E%3Cpath fill='%23c6cbd0' d='M1 0h1v3H1z'/%3E%3Cpath fill='%23f2c230' d='M2 0h1v3H2z'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+<header class="band top">
+  <a class="name" href="#top">Dawood Jaber</a>
+  <nav aria-label="Main">
+    <a href="#work">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="band intro">
+  <h1>I build pipelines that turn raw files into tables people can use.</h1>
+  <div>
+    <p>I'm a data engineer in Amman, Jordan. I work with Databricks, Spark, Airflow and SQL Server. I started in full-stack development, so I also know the apps that data comes from.</p>
+    <p class="links"><a class="button" href="mailto:dawoodadel888@gmail.com">Email me</a> <a href="https://github.com/dawood1111">See my GitHub</a></p>
+  </div>
+</section>
+
+<section class="lineage" aria-labelledby="lineage-title">
+  <div class="band caption">
+    <h2 id="lineage-title">One of my pipelines, table by table</h2>
+    <p>2M+ organization records, from AWS S3 to Power BI. Select a table to see how it's built.</p>
+  </div>
+  <div class="layers">
+    <div class="layer bronze">
+      <h3>Bronze</h3><p>Raw daily CSV files</p>
+      <div class="tables"><button type="button" data-t="bronze">organization_table</button></div>
+    </div>
+    <div class="layer silver">
+      <h3>Silver</h3><p>Deduplicated and enriched</p>
+      <div class="tables"><button type="button" data-t="silver">organization_silver</button></div>
+    </div>
+    <div class="layer gold">
+      <h3>Gold</h3><p>Answers for the dashboard</p>
+      <div class="tables">
+        <button type="button" data-t="top">top_industries_per_country</button>
+        <button type="button" data-t="avg">country_avg_vs_global</button>
+        <button type="button" data-t="pct">country_employee_percentage</button>
+        <button type="button" data-t="size">industry_count_by_company_size</button>
+      </div>
+    </div>
+  </div>
+  <div class="band detail" aria-live="polite">
+    <p id="what">Labels each company by size, works out its age, extracts the website domain, splits the industry field, and removes duplicate rows.</p>
+    <pre tabindex="0" aria-label="PySpark code"><code id="code"></code></pre>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <h2>Projects</h2>
+
+  <article class="project">
+    <div>
+      <h3>Life Data</h3>
+      <p class="status">In progress</p>
+      <p class="tech">Airflow, PySpark, PostgreSQL, pgvector, Docker Compose, Ollama</p>
+    </div>
+    <div>
+      <p class="lead">My own bank statements and iPhone data in one database that I can question in Arabic or English.</p>
+      <ul>
+        <li>A PySpark job turns an iPhone Health export of 236K+ records into daily metrics. Running it again never creates duplicates.</li>
+        <li>An Airflow DAG checks weekly for new bank statements, loads them and archives the files. Each row gets a SHA-256 key, so a full export adds only what's new.</li>
+        <li>Now building the question layer: text-to-SQL for numbers and vector search for text. The model runs locally, so financial data stays private.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="project">
+    <div>
+      <h3>Organization data pipeline</h3>
+      <p class="tech">Databricks, PySpark, Auto Loader, Delta Lake, AWS S3, Power BI</p>
+      <p><a href="https://github.com/dawood1111/AWS_Company">Code on GitHub</a></p>
+    </div>
+    <div>
+      <p class="lead">The pipeline shown above. It picks up new files, rebuilds the tables and refreshes the dashboard by itself.</p>
+      <ul>
+        <li>New daily CSV files load incrementally from S3 with Auto Loader.</li>
+        <li>A Databricks Job runs every day and whenever the source table changes, and sends an email if something fails.</li>
+        <li>Four Gold tables compare countries and industries by headcount and company size.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="project">
+    <div>
+      <h3>Customers ETL</h3>
+      <p class="tech">Databricks, PySpark, Unity Catalog, Power BI</p>
+      <p><a href="https://github.com/dawood1111/Customers_Bronez_Silver_Gold">Code on GitHub</a></p>
+    </div>
+    <div>
+      <p class="lead">A daily job that cleans 2,000,000 customer rows and counts subscriptions by country and year.</p>
+      <ul>
+        <li>Silver joins names, drops rows with no subscription date and gives every column a consistent name.</li>
+        <li>Gold feeds Power BI with subscriptions per country, per year, and both together.</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<section class="experience" id="experience">
+  <div class="band">
+    <h2>Experience</h2>
+    <div class="project">
+      <div>
+        <h3>Data Engineer</h3>
+        <p>All Point Smart Solutions</p>
+        <p>June 2025 to present</p>
+      </div>
+      <div>
+        <p class="lead">I bring a client's separate systems together in SQL Server, so reporting and Big Data teams work from one source.</p>
+        <ul>
+          <li>Combined two enterprise systems into one set of views, rebuilt every 24 hours by a SQL Server Agent job.</li>
+          <li>Wrote the T-SQL procedures and functions that process incoming records and merge them into datasets ready for analysis.</li>
+          <li>Set up role-based access, so outside analysts read clean views and never touch the raw tables.</li>
+          <li>Built REST APIs that connect frontend apps to backend services and databases.</li>
+        </ul>
+      </div>
+    </div>
+    <dl>
+      <div><dt>Data engineering</dt><dd>Databricks, Spark, PySpark, Delta Lake, Airflow, Python, Pandas</dd></div>
+      <div><dt>Databases</dt><dd>SQL Server, T-SQL, PostgreSQL, pgvector, MongoDB</dd></div>
+      <div><dt>Cloud and tools</dt><dd>AWS S3, Azure, Docker, Git, Power BI</dd></div>
+      <div><dt>Education</dt><dd>B.Sc. in Management Information Systems, Al al-Bayt University, 2025</dd></div>
+      <div><dt>Languages</dt><dd>Arabic (native), English (fluent)</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="fullstack">
+  <h2>Earlier full-stack work</h2>
+  <div class="bridge">
+    <div>
+      <h3>Link Bridge</h3>
+      <p class="tech">React, Redux, ASP.NET Core, SQL Server, Docker</p>
+      <p>A web app where clients post construction and IT projects, and companies answer with a quotation.</p>
+      <p>Companies fill in line items, terms and delivery dates, and the app turns them into a PDF. It has separate client and company accounts, Google sign-in and notifications.</p>
+    </div>
+    <figure><img src="assets/link-bridge-home.webp" width="1280" height="600" loading="lazy" alt="Link Bridge home page with the headline Connect with Trusted Companies"><figcaption>Home page</figcaption></figure>
+    <figure><img src="assets/link-bridge-quotation.webp" width="940" height="730" loading="lazy" alt="Link Bridge quotation form with line items, payment terms and a grand total"><figcaption>Quotation form</figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="band">
+    <h2>Have data that needs a pipeline?</h2>
+    <p><a class="mail" href="mailto:dawoodadel888@gmail.com">dawoodadel888@gmail.com</a></p>
+    <p><a href="https://github.com/dawood1111">github.com/dawood1111</a></p>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -16,8 +16,8 @@
 <header class="wrap top">
   <a class="name" href="#top">Dawood Jaber</a>
   <nav aria-label="Main">
-    <a href="#work">Projects</a>
     <a href="#experience">Experience</a>
+    <a href="#work">Projects</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -33,6 +33,44 @@
     <h2>Companies by country</h2>
     <p>From my organization pipeline, with example data. Each square is one company.</p>
     <div id="bars" role="img"></div>
+  </div>
+</section>
+
+<section class="wrap" id="experience">
+  <h2>What I do at work</h2>
+  <div class="panel sky">
+    <div class="split">
+      <div>
+        <h3>Data Engineer</h3>
+        <p>All Point Smart Solutions</p>
+        <p class="tech">June 2025 to present</p>
+      </div>
+      <div>
+        <p class="lead">I bring a client's separate systems together in SQL Server, so reporting and Big Data teams work from one source.</p>
+      </div>
+    </div>
+    <div class="flow">
+      <div class="side">
+        <p>System one</p>
+        <p>System two</p>
+      </div>
+      <div class="middle">
+        <h4>SQL Server</h4>
+        <p>T-SQL procedures clean and merge the records</p>
+        <p>One set of views, rebuilt every 24 hours</p>
+      </div>
+      <div class="side">
+        <p>Reporting team</p>
+        <p>Big Data team</p>
+        <p>Outside analysts, clean views only</p>
+      </div>
+    </div>
+    <ul>
+      <li>Combined two enterprise systems into one set of views, rebuilt by a SQL Server Agent job with no manual work.</li>
+      <li>Wrote the T-SQL procedures and functions that turn incoming records into datasets ready for analysis.</li>
+      <li>Set up role-based access, so outside analysts never touch the raw tables.</li>
+      <li>Built REST APIs that connect frontend apps to backend services and databases.</li>
+    </ul>
   </div>
 </section>
 
@@ -150,25 +188,9 @@
   </div>
 </section>
 
-<section class="wrap" id="experience">
+<section class="wrap" id="skills">
   <div>
-    <h2>Experience</h2>
-    <div class="split job">
-      <div>
-        <h3>Data Engineer</h3>
-        <p>All Point Smart Solutions</p>
-        <p class="tech">June 2025 to present</p>
-      </div>
-      <div>
-        <p class="lead">I bring a client's separate systems together in SQL Server, so reporting and Big Data teams work from one source.</p>
-        <ul>
-          <li>Combined two enterprise systems into one set of views, rebuilt every 24 hours by a SQL Server Agent job.</li>
-          <li>Wrote the T-SQL procedures and functions that process incoming records and merge them into datasets ready for analysis.</li>
-          <li>Set up role-based access, so outside analysts read clean views and never touch the raw tables.</li>
-          <li>Built REST APIs that connect frontend apps to backend services and databases.</li>
-        </ul>
-      </div>
-    </div>
+    <h2>Skills and education</h2>
     <dl>
       <div><dt>Data engineering</dt><dd>Databricks, Spark, PySpark, Delta Lake, Airflow, Python, Pandas</dd></div>
       <div><dt>Databases</dt><dd>SQL Server, T-SQL, PostgreSQL, pgvector, MongoDB</dd></div>
@@ -189,7 +211,7 @@
       <p>Companies fill in line items, terms and delivery dates, and the app turns them into a PDF. It has separate client and company accounts, Google sign-in and notifications.</p>
     </div>
     <figure><img src="assets/link-bridge-home.webp" width="1280" height="800" loading="lazy" alt="Link Bridge home page with a building site photo and an example quotation"><figcaption>Home page</figcaption></figure>
-    <figure><img src="assets/link-bridge-quotation.webp" width="1280" height="620" loading="lazy" alt="Link Bridge page where a client compares two quotations by total, delivery and payment"><figcaption>Comparing quotations, with sample data</figcaption></figure>
+    <figure><img src="assets/link-bridge-quotation.webp" width="1280" height="800" loading="lazy" alt="Link Bridge quotation form with a live preview of the finished quotation beside it"><figcaption>Writing a quotation with a live preview, sample data</figcaption></figure>
   </div>
   <div class="app">
     <div>
@@ -198,8 +220,8 @@
       <p>An online supermarket. Shoppers browse 12 categories, fill a cart and place an order with a delivery address.</p>
       <p>Admins manage products, update order status, and follow revenue, orders and new users on a dashboard.</p>
     </div>
-    <figure><img src="assets/marketplace-store.webp" width="1280" height="760" loading="lazy" alt="MarketPlace store page with categories, products and an open cart"><figcaption>Store, with sample products</figcaption></figure>
-    <figure><img src="assets/marketplace-dashboard.webp" width="1280" height="760" loading="lazy" alt="MarketPlace admin dashboard with revenue, orders, new users per day and order status"><figcaption>Admin dashboard, with sample data</figcaption></figure>
+    <figure><img src="assets/marketplace-store.webp" width="1280" height="800" loading="lazy" alt="MarketPlace store page with categories, products and an open cart"><figcaption>Store, with sample products</figcaption></figure>
+    <figure><img src="assets/marketplace-dashboard.webp" width="1280" height="800" loading="lazy" alt="MarketPlace admin dashboard with revenue, orders, new users, order status and best sellers"><figcaption>Admin dashboard, with sample data</figcaption></figure>
   </div>
 </section>
 </main>

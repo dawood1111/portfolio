@@ -51,6 +51,7 @@ nav{display:flex;gap:28px}
 
 section.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 64px;align-items:center;padding-top:clamp(20px,3vw,40px)}
 .intro>div>p{max-width:34em;margin-top:22px;font-size:18px;color:var(--soft)}
+.me{width:116px;height:116px;margin-bottom:22px;border-radius:50%}
 .intro>div>.links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;color:var(--ink);font-weight:500}
 .button{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none}
 .button:hover{background:#0d45d6}

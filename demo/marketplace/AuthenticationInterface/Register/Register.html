@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create an account | DMA-MARKET</title>
+    <meta name="robots" content="noindex">
+    <script src="../../demo.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../auth.css">
+    <script src="Register.js" defer></script>
+</head>
+<body>
+    <aside class="TextContainer">
+        <p>Your weekly shop, delivered</p>
+        <img src="../../MainPage/img/menu/watermelon.webp" alt="">
+        <img src="../../MainPage/img/menu/bread.webp" alt="">
+        <img src="../../MainPage/img/menu/cooking.webp" alt="">
+    </aside>
+    <main>
+        <form class="Register-Form" novalidate>
+            <a class="logo" href="../../MainPage/MainPage.html">DMA-MARKET</a>
+            <h1>Create an account</h1>
+            <label>User name <input type="text" class="UserName" autocomplete="username"><span class="error" role="alert"></span></label>
+            <label>Email <input type="email" class="Email" autocomplete="email"><span class="error" role="alert"></span></label>
+            <label>Password <input type="password" class="Password" autocomplete="new-password"><span class="hint">At least 10 characters, with a capital letter and a symbol.</span> <span class="error" role="alert"></span></label>
+            <p class="error form-error" role="alert"></p>
+            <button type="submit" class="Submit">Create account</button>
+            <p>Already have an account? <a href="../Login/Log-In.html">Log in</a></p>
+        </form>
+    </main>
+</body>
+</html>

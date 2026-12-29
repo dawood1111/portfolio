@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DMA-MARKET admin</title>
+    <meta name="robots" content="noindex">
+    <script src="../demo.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="AdminPage.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js" defer></script>
+    <script src="AdminPage.js" defer></script>
+</head>
+<body>
+    <nav class="Container" aria-label="Admin">
+        <p class="header">DMA-MARKET</p>
+        <button type="button" class="sections" data-section="section1"><i class="fa-solid fa-chart-line"></i>Dashboard</button>
+        <button type="button" class="sections" data-section="section4"><i class="fa-solid fa-bag-shopping"></i>Orders</button>
+        <button type="button" class="sections" data-section="section5"><i class="fa-solid fa-list"></i>Order items</button>
+        <button type="button" class="sections" data-section="section2"><i class="fa-solid fa-location-dot"></i>Addresses</button>
+        <button type="button" class="sections" data-section="section3"><i class="fa-solid fa-box-open"></i>Products</button>
+        <button type="button" class="LogOut"><i class="fa-solid fa-arrow-right-from-bracket"></i>Log out</button>
+    </nav>
+
+    <main>
+        <p class="notice" role="alert" hidden></p>
+
+        <section id="section1" class="content">
+            <h1>Dashboard</h1>
+            <div class="dashboard">
+                <div class="figure"><p>Total revenue</p><p class="num1">–</p></div>
+                <div class="figure"><p>Total orders</p><p class="num3">–</p></div>
+                <div class="figure"><p>Buyers</p><p class="num2">–</p></div>
+                <div class="chart wide">
+                    <h2>New users by day of the month</h2>
+                    <div><canvas id="UserPerDay" role="img" aria-label="Line chart of new users by day of the month"></canvas></div>
+                </div>
+                <div class="chart">
+                    <h2>Orders by status</h2>
+                    <div><canvas id="OrderStatus" role="img" aria-label="Doughnut chart of orders by status"></canvas></div>
+                </div>
+                <div class="chart all">
+                    <h2>Best sellers</h2>
+                    <ol class="best"></ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="section4" class="content" hidden>
+            <h1>Orders</h1>
+            <div class="filters" role="group" aria-label="Show orders by status"></div>
+            <div class="table">
+                <table>
+                    <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody class="OrderList"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="section5" class="content" hidden>
+            <h1>Order items</h1>
+            <div class="table">
+                <table>
+                    <thead><tr><th>Order</th><th>Item</th><th>Product</th><th>Quantity</th><th>Price</th><th>Total</th></tr></thead>
+                    <tbody class="OrderItems"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="section2" class="content" hidden>
+            <h1>Delivery addresses</h1>
+            <div class="table">
+                <table>
+                    <thead><tr><th>Order</th><th>Customer</th><th>Country</th><th>City</th><th>Street</th><th>Phone</th></tr></thead>
+                    <tbody class="ShippingList"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="section3" class="content" hidden>
+            <h1>Products</h1>
+            <div class="product-tools">
+                <input type="search" class="findProduct" placeholder="Search products" aria-label="Search products">
+                <select class="findCategory" aria-label="Category"><option value="">All categories</option></select>
+                <button type="button" class="primary openAdd">Add a product</button>
+            </div>
+            <p class="product-message" role="status"></p>
+            <div class="product-grid"></div>
+        </section>
+    </main>
+
+    <dialog id="addDialog" aria-label="Add a product">
+        <form class="addContainer">
+            <h2>Add a product</h2>
+            <label>Name <input type="text" class="Name" required></label>
+            <label>Price (JOD) <input type="number" class="Price" min="0" step="0.01" required></label>
+            <label>Category
+                <!-- The values match the category names in the database. -->
+                <select class="category">
+                    <option value="Fruit & Veg">Fruit & Veg</option>
+                    <option value="Poultry,Meat & Seafood">Poultry, Meat & Seafood</option>
+                    <option value="Bakery">Bakery</option>
+                    <option value="Dairy & Eggs">Dairy & Eggs</option>
+                    <option value="Deli">Deli</option>
+                    <option value="Snaks & Chocolate">Snacks & Chocolate</option>
+                    <option value="Disposabels">Disposables</option>
+                    <option value="Frozen Food">Frozen Food</option>
+                    <option value="Coffe & Tea">Coffee & Tea</option>
+                    <option value="Drinks">Drinks</option>
+                    <option value="Cleaning & Laundry">Cleaning & Laundry</option>
+                    <option value="Cooking & Baking">Cooking & Baking</option>
+                </select>
+            </label>
+            <label>Photo <input type="file" class="Image" accept="image/*" required></label>
+            <div class="dialog-buttons"><button type="button" class="cancel">Cancel</button><button type="submit" class="primary">Add product</button></div>
+            <p class="result" role="status"></p>
+        </form>
+    </dialog>
+
+    <dialog id="editDialog" aria-label="Edit product">
+        <form class="updateContainer">
+            <h2>Edit product</h2>
+            <label>Name <input type="text" class="newProduct" required></label>
+            <label>Price (JOD) <input type="number" class="newPrice" min="0" step="0.01" required></label>
+            <div class="dialog-buttons"><button type="button" class="cancel">Cancel</button><button type="submit" class="primary">Save changes</button></div>
+            <p class="result" role="status"></p>
+        </form>
+    </dialog>
+
+    <p class="toast" role="status"></p>
+</body>
+</html>

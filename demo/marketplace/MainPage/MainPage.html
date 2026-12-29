@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DMA-MARKET</title>
+    <meta name="robots" content="noindex">
+    <script src="../demo.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="g-css.css">
+    <script src="MainPage.js" defer></script>
+</head>
+<body>
+    <header class="head">
+        <a class="logo" href="#top">DMA-MARKET</a>
+        <label class="search">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" id="search" placeholder="Search products" aria-label="Search products">
+        </label>
+        <div class="user">
+            <button type="button" class="Login-button">Log in</button>
+            <button type="button" class="Register-button">Register</button>
+            <button type="button" class="Logout-button">Log out</button>
+            <button type="button" class="cart-button" aria-label="Open cart">
+                <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                <span class="cart-sum">0.00 JOD</span>
+                <span class="cart-badge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MainPage.js adds one link per category here -->
+    <nav class="aisles" aria-label="Categories"></nav>
+
+    <main id="top">
+        <section class="market">
+            <div>
+                <h1>Your weekly shop, delivered</h1>
+                <p>Fill your cart, add your address, and place the order.</p>
+            </div>
+            <img src="./img/menu/watermelon.webp" alt="">
+            <img src="./img/menu/bread.webp" alt="">
+            <img src="./img/menu/cooking.webp" alt="">
+        </section>
+
+        <section class="cheap" aria-labelledby="cheap-title" hidden>
+            <h2 id="cheap-title">Under 1 JOD</h2>
+            <div class="cheap-shelf"></div>
+        </section>
+
+        <div class="tools">
+            <button type="button" class="show-favourites" aria-pressed="false"><i class="fa-solid fa-heart" aria-hidden="true"></i>Favourites</button>
+            <label>Sort by
+                <select id="sort">
+                    <option value="">Our order</option>
+                    <option value="low">Lowest price</option>
+                    <option value="high">Highest price</option>
+                </select>
+            </label>
+        </div>
+
+        <!-- MainPage.js adds one section per category here -->
+        <div class="allpro"></div>
+        <p class="message" role="status">Loading products…</p>
+
+        <footer class="foot">
+            <p class="logo">DMA-MARKET</p>
+            <nav class="foot-links" aria-label="All categories"></nav>
+        </footer>
+    </main>
+
+    <div id="overlay" hidden></div>
+
+    <!-- Always open beside the products on wide screens, a drawer on small ones -->
+    <aside class="cart" aria-label="Cart">
+        <div class="cart-head">
+            <h2>Your cart</h2>
+            <button type="button" class="closeCart" aria-label="Close cart"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        <ul class="cart-items"></ul>
+        <p class="cart-empty">Your cart is empty. Press + on a product to add it.</p>
+        <div class="cart-foot">
+            <p class="total">Total <span>0.00 JOD</span></p>
+            <button type="button" class="primary checkout" disabled>Check out</button>
+        </div>
+    </aside>
+
+    <dialog id="detail" aria-label="Product details">
+        <div class="detail-top">
+            <p class="detail-category"></p>
+            <button type="button" class="closeDetail" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        <div class="detail-main"></div>
+        <section class="detail-related">
+            <h2>More from this category</h2>
+            <div></div>
+        </section>
+    </dialog>
+
+    <dialog id="done" aria-labelledby="done-title">
+        <img src="./img/menu/watermelon.webp" alt="">
+        <h2 id="done-title">Your order is placed</h2>
+        <p>Thank you! We'll deliver it to the address you gave us.</p>
+        <button type="button" class="primary closeDone">Keep shopping</button>
+    </dialog>
+
+    <dialog id="popup" aria-labelledby="popupTitle">
+        <form id="orderForm">
+            <h2 id="popupTitle">Delivery details</h2>
+            <label>First name <input type="text" id="FirstName" autocomplete="given-name" required></label>
+            <label>Last name <input type="text" id="LastName" autocomplete="family-name" required></label>
+            <label>Country <input type="text" id="Country" autocomplete="country-name" required></label>
+            <label>City <input type="text" id="City" autocomplete="address-level2" required></label>
+            <label class="wide">Street address <input type="text" id="StreetAddress" autocomplete="street-address" required></label>
+            <label class="wide">Phone number <input type="tel" id="PhoneNumber" autocomplete="tel" required></label>
+            <ul class="summary wide" aria-label="Your products"></ul>
+            <p class="total wide">Total <span id="popupTotal">0.00 JOD</span></p>
+            <p class="form-error wide" role="alert"></p>
+            <button type="button" class="closeOrder">Cancel</button>
+            <button type="submit" class="primary">Place order</button>
+        </form>
+    </dialog>
+
+    <p class="toast" role="status"></p>
+</body>
+</html>
